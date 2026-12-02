@@ -35,50 +35,18 @@
     });
   });
 
-  // Botones de paquete: preseleccionan la opción en el formulario
-  var interes = document.getElementById('interes');
+  // Botones de paquete: preseleccionan la opción en el formulario de contacto (Google Forms)
+  var frame = document.getElementById('contactFrame');
   document.querySelectorAll('[data-interes]').forEach(function (a) {
     a.addEventListener('click', function () {
       var value = a.getAttribute('data-interes');
-      if (interes) interes.value = value;
+      if (frame) {
+        frame.src = frame.getAttribute('data-base') + '?embedded=true&usp=pp_url&' +
+          frame.getAttribute('data-entry') + '=' + encodeURIComponent(value);
+      }
       track('clic_paquete', { paquete: value });
     });
   });
-
-  // Formularios (Formspree): contacto y solicitud de diagnóstico
-  function wire(formId, statusId, okText, eventName) {
-    var form = document.getElementById(formId);
-    if (!form) return;
-    var status = document.getElementById(statusId);
-    var btn = form.querySelector('button[type="submit"]');
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      status.className = 'form-status';
-      status.textContent = 'Enviando…';
-      btn.disabled = true;
-      fetch(form.action, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' }
-      })
-        .then(function (res) {
-          if (!res.ok) throw new Error('respuesta ' + res.status);
-          form.reset();
-          status.className = 'form-status ok';
-          status.textContent = okText;
-          track(eventName);
-        })
-        .catch(function () {
-          status.className = 'form-status err';
-          status.textContent = 'No pudimos enviar tus datos. Inténtalo de nuevo o escríbenos por WhatsApp.';
-        })
-        .then(function () {
-          btn.disabled = false;
-        });
-    });
-  }
-  wire('contactForm', 'formStatus', 'Recibimos tu mensaje. Te respondemos en menos de 24 horas hábiles.', 'envio_formulario');
-  wire('diagForm', 'diagStatus', 'Recibimos tus datos. Te enviamos tu diagnóstico en un máximo de cinco días hábiles.', 'solicitud_diagnostico');
 
   // Año del pie
   var year = document.getElementById('year');

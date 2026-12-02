@@ -358,39 +358,10 @@
         </ul>
       </div>
 
-      <form class="form" id="contactForm" action="https://formspree.io/f/mvzjvlll" method="POST">
-        <div class="field">
-          <label for="nombre">Tu nombre</label>
-          <input type="text" id="nombre" name="nombre" autocomplete="name" required>
-        </div>
-        <div class="field">
-          <label for="contactoPref">WhatsApp o correo</label>
-          <input type="text" id="contactoPref" name="contacto" autocomplete="tel" required>
-        </div>
-        <div class="field">
-          <label for="interes">¿Qué te interesa?</label>
-          <select id="interes" name="interes">
-            <option>Diagnóstico gratuito</option>
-            <option>Sitio web</option>
-            <option>Plan Mantenimiento</option>
-            <option>Paquete Básico</option>
-            <option>Paquete Intermedio</option>
-            <option>Paquete Avanzado</option>
-            <option>Aún no estoy seguro</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="mensaje">Tu negocio en una frase <span>(opcional)</span></label>
-          <textarea id="mensaje" name="mensaje" placeholder="Ej. Tengo una papelería en el centro y quiero darme a conocer en redes."></textarea>
-        </div>
-        <div class="hp" aria-hidden="true">
-          <label for="gotcha">No llenar</label>
-          <input type="text" id="gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
-        </div>
-        <button type="submit" class="btn btn-primary">Enviar mensaje</button>
-        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-        <p class="form-note">Usamos tus datos solo para responderte. Consulta el <a href="privacidad.html">aviso de privacidad</a>.</p>
-      </form>
+      <div class="gform gform-contact">
+        <iframe id="contactFrame" src="https://docs.google.com/forms/d/e/1FAIpQLSchYdThG15qWiwWos0QyAO3Jym6UW-6RHru2IdKy8LiR4ikAQ/viewform?embedded=true" data-base="https://docs.google.com/forms/d/e/1FAIpQLSchYdThG15qWiwWos0QyAO3Jym6UW-6RHru2IdKy8LiR4ikAQ/viewform" data-entry="entry.1751484584" title="Formulario de contacto" loading="lazy" height="1150">Cargando el formulario…</iframe>
+        <p class="form-note">¿No ves el formulario? <a href="https://docs.google.com/forms/d/e/1FAIpQLSchYdThG15qWiwWos0QyAO3Jym6UW-6RHru2IdKy8LiR4ikAQ/viewform" target="_blank" rel="noopener">Ábrelo en una pestaña nueva</a>. Usamos tus datos solo para responderte; consulta el <a href="privacidad.html">aviso de privacidad</a>.</p>
+      </div>
     </div>
   </section>
 
