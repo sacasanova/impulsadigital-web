@@ -6,7 +6,6 @@
   var ENDPOINT = 'https://formsubmit.co/ajax/contacto@impulsadigital.com.mx';
   var CONTACT_EMAIL = 'contacto@impulsadigital.com.mx';
   var WA_NUMBER = '524431601868';
-  var NO_EMAIL = 'sin-correo@impulsa-diagnostico.mx';
 
   var form = document.getElementById('dxForm');
   if (!form) return;
@@ -215,7 +214,6 @@
       _template: 'table',
       _captcha: 'false',
       name: d.nombre,
-      email: d.correo || NO_EMAIL,
       negocio: d.negocio,
       tipo_proyecto: val(d.giro),
       ciudad: d.ciudad,
@@ -241,8 +239,8 @@
       competencia: val(d.competidores),
       message: text
     };
-    // Solo se manda _replyto cuando el visitante dio un correo válido.
-    if (d.correo) p._replyto = d.correo;
+    // Correo de respuesta solo cuando la persona dejó un correo real; sin correo no se manda ninguno.
+    if (d.correo) { p.email = d.correo; p._replyto = d.correo; }
     var honey = form.elements._honey;
     if (honey && honey.value) p._honey = honey.value;
     return p;
