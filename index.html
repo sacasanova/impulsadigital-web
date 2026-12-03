@@ -16,8 +16,10 @@
 <meta property="og:description" content="Que te encuentren, te vean bien y te escriban. Diagnóstico gratuito de tu presencia digital.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/diagnostico.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -358,9 +360,45 @@
         </ul>
       </div>
 
-      <div class="gform gform-contact">
-        <iframe id="contactFrame" src="https://docs.google.com/forms/d/e/1FAIpQLSchYdThG15qWiwWos0QyAO3Jym6UW-6RHru2IdKy8LiR4ikAQ/viewform?embedded=true" data-base="https://docs.google.com/forms/d/e/1FAIpQLSchYdThG15qWiwWos0QyAO3Jym6UW-6RHru2IdKy8LiR4ikAQ/viewform" data-entry="entry.1751484584" title="Formulario de contacto" loading="lazy" height="1150">Cargando el formulario…</iframe>
-        <p class="form-note">¿No ves el formulario? <a href="https://docs.google.com/forms/d/e/1FAIpQLSchYdThG15qWiwWos0QyAO3Jym6UW-6RHru2IdKy8LiR4ikAQ/viewform" target="_blank" rel="noopener">Ábrelo en una pestaña nueva</a>. Usamos tus datos solo para responderte; consulta el <a href="privacidad.html">aviso de privacidad</a>.</p>
+      <div class="dx dx-contact">
+        <form class="dx-cform" id="ctForm" novalidate aria-labelledby="ct-title">
+          <h3 id="ct-title">Contacto · Impulsa Digital</h3>
+          <p class="dx-cform-lead">Déjanos tus datos y te buscamos. Te respondemos en menos de 24 horas hábiles.</p>
+          <div class="dx-field">
+            <label for="ct-nombre">Tu nombre <span class="dx-req" aria-hidden="true">*</span></label>
+            <input type="text" id="ct-nombre" name="nombre" autocomplete="name" required aria-required="true" aria-describedby="ct-err-nombre">
+            <p class="dx-err" id="ct-err-nombre" aria-live="polite"></p>
+          </div>
+          <div class="dx-field">
+            <label for="ct-contacto">WhatsApp o correo <span class="dx-req" aria-hidden="true">*</span></label>
+            <input type="text" id="ct-contacto" name="contacto" autocomplete="email" required aria-required="true" aria-describedby="ct-err-contacto">
+            <p class="dx-err" id="ct-err-contacto" aria-live="polite"></p>
+          </div>
+          <div class="dx-field">
+            <label for="ct-interes">¿Qué te interesa?</label>
+            <select id="ct-interes" name="interes">
+              <option value="">Elegir</option>
+              <option>Diagnóstico gratuito</option>
+              <option>Sitio web</option>
+              <option>Plan Mantenimiento</option>
+              <option>Paquete Básico</option>
+              <option>Paquete Intermedio</option>
+              <option>Paquete Avanzado</option>
+              <option>Aún no estoy seguro</option>
+            </select>
+          </div>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;">
+          <p class="dx-alert" id="ctAlert" role="alert"></p>
+          <div class="dx-submit">
+            <button type="submit" class="dx-btn dx-btn-main" id="ctSubmit">Enviar →</button>
+          </div>
+          <p class="dx-cform-note">Usamos tus datos solo para responderte. <a href="https://impulsadigital.com.mx/privacidad.html">Aviso de privacidad</a></p>
+          <div class="dx-status" id="ctStatus" role="status" aria-live="polite" hidden></div>
+          <div class="dx-actions" id="ctFallback" hidden>
+            <a class="dx-btn dx-btn-line" id="ctWa" href="https://wa.me/524431601868" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+            <a class="dx-btn dx-btn-line" id="ctMail" href="mailto:contacto@impulsadigital.com.mx">Enviar por correo</a>
+          </div>
+        </form>
       </div>
     </div>
   </section>
@@ -387,5 +425,6 @@
 </a>
 
 <script src="js/site.js"></script>
+<script src="js/contacto.js"></script>
 </body>
 </html>
