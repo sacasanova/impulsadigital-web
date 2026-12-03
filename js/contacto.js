@@ -6,7 +6,6 @@
   var ENDPOINT = 'https://formsubmit.co/ajax/contacto@impulsadigital.com.mx';
   var CONTACT_EMAIL = 'contacto@impulsadigital.com.mx';
   var WA_NUMBER = '524431601868';
-  var NO_EMAIL = 'sin-correo@impulsa-diagnostico.mx';
 
   var form = document.getElementById('ctForm');
   if (!form) return;
@@ -47,7 +46,8 @@
       'CONTACTO — IMPULSA DIGITAL',
       'Nombre: ' + d.nombre,
       'WhatsApp o correo: ' + d.contacto,
-      'Me interesa: ' + (d.interes || 'No especificó')
+      'Me interesa: ' + (d.interes || 'No especificó'),
+      'Mi negocio: ' + (d.negocio || 'No especificó')
     ].join('\n');
   }
 
@@ -107,7 +107,8 @@
     var d = {
       nombre: form.elements.nombre.value.trim(),
       contacto: form.elements.contacto.value.trim(),
-      interes: form.elements.interes.value
+      interes: form.elements.interes.value,
+      negocio: form.elements.negocio.value.trim()
     };
     clearError('nombre'); clearError('contacto');
     var errs = [];
@@ -131,10 +132,11 @@
       nombre: d.nombre,
       contacto: d.contacto,
       interes: d.interes || 'No especificó',
-      email: isEmail ? d.contacto : NO_EMAIL,
+      negocio: d.negocio || 'No especificó',
       message: text
     };
-    if (isEmail) p._replyto = d.contacto;
+    // Correo de respuesta solo cuando la persona dejó un correo real; con WhatsApp no se manda ninguno.
+    if (isEmail) { p.email = d.contacto; p._replyto = d.contacto; }
     lastPayload = p;
     send();
   });
