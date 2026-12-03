@@ -35,14 +35,14 @@
     });
   });
 
-  // Botones de paquete: preseleccionan la opción en el formulario de contacto (Google Forms)
-  var frame = document.getElementById('contactFrame');
+  // Botones de paquete: preseleccionan la opción en el formulario de contacto
+  var interesSelect = document.getElementById('ct-interes');
   document.querySelectorAll('[data-interes]').forEach(function (a) {
     a.addEventListener('click', function () {
       var value = a.getAttribute('data-interes');
-      if (frame) {
-        frame.src = frame.getAttribute('data-base') + '?embedded=true&usp=pp_url&' +
-          frame.getAttribute('data-entry') + '=' + encodeURIComponent(value);
+      if (interesSelect) {
+        interesSelect.value = value;
+        interesSelect.dispatchEvent(new Event('change', { bubbles: true }));
       }
       track('clic_paquete', { paquete: value });
     });

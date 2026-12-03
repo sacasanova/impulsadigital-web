@@ -121,6 +121,17 @@
 .dx-foot{margin:22px 0 0;padding:20px 0 48px;border-top:1px solid var(--dx-line);font-size:14px;color:var(--dx-soft);display:flex;flex-direction:column;gap:4px;}
 .dx-foot strong{color:var(--dx-ink);}
 
+/* Tarjeta de contacto (página principal) */
+.dx.dx-contact{background:transparent;}
+.dx-cform{background:var(--dx-white);border:1px solid var(--dx-line);border-radius:18px;padding:26px 24px;display:flex;flex-direction:column;gap:18px;position:relative;}
+.dx-cform h3{font-family:var(--dx-display);font-size:24px;font-weight:800;margin:0;}
+.dx-cform-lead{margin:-8px 0 0;color:var(--dx-soft);font-size:16px;line-height:1.5;}
+.dx-cform-note{margin:0;font-size:14px;color:var(--dx-soft);}
+.dx-cform-note a{color:var(--dx-purple);font-weight:600;}
+.dx-cform .dx-btn-main{align-self:flex-start;}
+.dx-status[hidden],.dx-actions[hidden]{display:none;}
+.dx-cform .dx-actions{margin-top:0;}
+
 @media(max-width:760px){
   .dx-grid,.dx-scores{grid-template-columns:1fr;}
   .dx-cards{grid-template-columns:1fr 1fr;}
