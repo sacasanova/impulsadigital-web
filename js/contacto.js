@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var ENDPOINT = 'https://formsubmit.co/ajax/contacto@impulsadigital.com.mx';
+  var ENDPOINT = 'https://formsubmit.co/ajax/afeaf921a7137ed09d8950287f153de2';
   var CONTACT_EMAIL = 'contacto@impulsadigital.com.mx';
   var WA_NUMBER = '524431601868';
 
