@@ -48,7 +48,7 @@ ul{list-style:none;}
 .site-header{position:sticky;top:0;z-index:50;background:rgba(245,244,250,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
 .header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:68px;}
 .brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.02em;text-decoration:none;}
-.brand img{width:34px;height:34px;}
+.brand img{width:auto;height:48px;display:block;}
 .brand i{font-style:normal;color:var(--accent);}
 .nav{display:flex;align-items:center;gap:28px;}
 .nav a:not(.btn){font-size:16px;font-weight:500;color:var(--ink-soft);text-decoration:none;}
