@@ -41,13 +41,16 @@
   }
   form.addEventListener('input', function (e) { if (e.target.name) clearError(e.target.name); });
 
+  // La página de instituciones educativas marca su formulario con data-vertical="educativa"
+  var EDU = form.getAttribute('data-vertical') === 'educativa';
+
   function summary(d) {
     return [
       'CONTACTO — IMPULSA DIGITAL',
       'Nombre: ' + d.nombre,
       'WhatsApp o correo: ' + d.contacto,
       'Me interesa: ' + (d.interes || 'No especificó'),
-      'Mi negocio: ' + (d.negocio || 'No especificó')
+      (EDU ? 'Mi institución: ' : 'Mi negocio: ') + (d.negocio || 'No especificó')
     ].join('\n');
   }
 
@@ -125,7 +128,7 @@
     alertBox.textContent = '';
     var text = summary(d);
     var p = {
-      _subject: 'Nuevo contacto Impulsa Digital — ' + d.nombre,
+      _subject: 'Nuevo contacto Impulsa Digital' + (EDU ? ' (institución educativa)' : '') + ' — ' + d.nombre,
       _template: 'table',
       _captcha: 'false',
       _honey: form.elements._honey.value,
@@ -133,6 +136,7 @@
       contacto: d.contacto,
       interes: d.interes || 'No especificó',
       negocio: d.negocio || 'No especificó',
+      vertical: EDU ? 'Educativa' : 'Empresarial',
       message: text
     };
     // Correo de respuesta solo cuando la persona dejó un correo real; con WhatsApp no se manda ninguno.

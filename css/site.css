@@ -270,6 +270,39 @@ ul{list-style:none;}
 .alt-link a{color:#fff;font-weight:600;text-underline-offset:4px;}
 @media(max-width:620px){.form-grid,.checks{grid-template-columns:1fr;}}
 
+/* Niveles de implementación (Paso 1) */
+.plans-title-first{margin-top:0;}
+.impls{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.impl{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;display:flex;flex-direction:column;gap:12px;}
+.impl-level{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--brand-tint);padding:4px 11px;border-radius:999px;}
+.impl-goal{font-size:16px;font-weight:600;line-height:1.45;}
+.impl .ticks{flex:1;font-size:15px;}
+.impl-next{font-size:15px;font-weight:600;line-height:1.4;padding-top:12px;border-top:1px solid var(--line);}
+.impl-next span{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:3px;}
+.impl .btn{width:100%;}
+.impl-feat{border:2px solid var(--brand);}
+.impl-top{background:var(--ink);border-color:var(--ink);color:#fff;}
+.impl-top h3,.impl-top .impl-next{color:#fff;}
+.impl-top .impl-goal{color:#fff;}
+.impl-top .impl-level{background:rgba(255,255,255,.12);color:#FDBA74;}
+.impl-top .impl-next{border-color:rgba(255,255,255,.18);}
+.impl-top .impl-next span{color:var(--on-dark-soft);}
+.impl-top .ticks li::before{background-color:rgba(255,255,255,.14);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.3l2.6 2.6L13 6.5' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");}
+.impl-tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);}
+.impl-top .impl-tag{color:var(--on-dark-soft);}
+
+/* Franja hacia la vertical educativa */
+.edu-cta{padding:64px 0;}
+.edu-cta-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 48px;}
+.edu-cta-inner > div{max-width:40em;}
+.edu-cta h2{font-size:clamp(26px,3.4vw,34px);}
+.edu-cta p{color:var(--on-dark-soft);margin-top:14px;}
+
+/* Página de instituciones educativas */
+.promises-3{grid-template-columns:repeat(3,1fr);}
+.ally{margin-top:44px;}
+.ally .text-link{white-space:nowrap;}
+
 /* Adaptación */
 @media(max-width:1100px){
   .plans{grid-template-columns:1fr 1fr;}
@@ -288,8 +321,9 @@ ul{list-style:none;}
 }
 @media(max-width:960px){
   .hero-grid,.diag-grid,.contact-grid{grid-template-columns:1fr;gap:44px;}
-  .pains,.services{grid-template-columns:1fr;}
+  .pains,.services,.impls{grid-template-columns:1fr;}
   .promises{grid-template-columns:1fr 1fr;}
+  .promises-3{grid-template-columns:1fr;}
 }
 @media(max-width:760px){
   body{font-size:16px;}
