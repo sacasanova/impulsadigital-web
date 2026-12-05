@@ -16,15 +16,6 @@
   var pctBar = document.getElementById('dxBar');
   var progress = document.getElementById('dxProgress');
   var urlWrap = document.getElementById('dxUrlWrap');
-  var eduWrap = document.getElementById('dxEduWrap');
-  var heroTitle = document.getElementById('dx-title');
-  var heroText = document.getElementById('dxHeroText');
-  var HERO = {
-    neg: [heroTitle ? heroTitle.textContent : '', heroText ? heroText.textContent : ''],
-    edu: ['¿En qué nivel digital está tu institución?', 'Responde estas preguntas y ve al instante cómo está tu institución y qué nivel te conviene: Presencia, Docencia o Campus.']
-  };
-  var EDU_GIRO = 'Institución educativa';
-  var EDU_KEYS = ['niveles', 'docentes', 'correoinst', 'aula', 'formacion', 'procesos'];
 
   var lastPayload = null;
   var lastSummary = '';
@@ -47,7 +38,6 @@
     return el && typeof el.value === 'string' ? el.value.trim() : '';
   }
   function hasSite() { return radio('sitio').indexOf('Sí') === 0; }
-  function isEdu() { return field('giro') === EDU_GIRO; }
 
   function read() {
     return {
@@ -59,9 +49,6 @@
       wab: radio('wab'), respuesta: radio('respuesta'), funciones: checks('funciones'),
       objetivo: radio('objetivo'), urgencia: field('urgencia'), anuncios: field('anuncios'),
       presupuesto: field('presupuesto'), competidores: field('competidores'), mensaje: field('mensaje'),
-      niveles: checks('niveles'), docentes: field('docentes'), correoinst: radio('correoinst'),
-      aula: radio('aula'), formacion: radio('formacion'), procesos: radio('procesos'),
-      edu: isEdu(),
       consent: form.elements.consent.checked
     };
   }
@@ -69,14 +56,13 @@
   // ---------- Avance ----------
   var PROGRESS_KEYS = ['nombre', 'negocio', 'ciudad', 'whatsapp', 'correo', 'giro', 'sitio', 'url', 'google',
     'busqueda', 'encuentran', 'redes', 'frecuencia', 'imagen', 'wab', 'respuesta', 'funciones', 'objetivo',
-    'urgencia', 'anuncios', 'presupuesto', 'competidores', 'mensaje', 'consent'].concat(EDU_KEYS);
+    'urgencia', 'anuncios', 'presupuesto', 'competidores', 'mensaje', 'consent'];
 
   function updateProgress() {
     var d = read();
     var total = 0, done = 0;
     PROGRESS_KEYS.forEach(function (k) {
       if (k === 'url' && !hasSite()) return;
-      if (EDU_KEYS.indexOf(k) !== -1 && !d.edu) return;
       total++;
       var v = d[k];
       if (Array.isArray(v) ? v.length : !!v) done++;
@@ -94,26 +80,6 @@
     if (!show) form.elements.url.value = '';
   }
 
-  // Preguntas de instituciones educativas: se muestran solo si el tipo de proyecto es «Institución educativa»
-  function syncEdu() {
-    var show = isEdu();
-    eduWrap.hidden = !show;
-    if (!show) {
-      eduWrap.querySelectorAll('input').forEach(function (el) { el.checked = false; });
-      eduWrap.querySelectorAll('select').forEach(function (el) { el.value = ''; });
-    }
-    var copy = show ? HERO.edu : HERO.neg;
-    if (heroTitle) heroTitle.textContent = copy[0];
-    if (heroText) heroText.textContent = copy[1];
-    // Numeración de secciones visibles
-    var n = 0;
-    form.querySelectorAll('.dx-sec').forEach(function (sec) {
-      var badge = sec.querySelector('.dx-sec-head .n');
-      if (!badge || sec.hidden) return;
-      badge.textContent = String(++n);
-    });
-  }
-
   // «Ninguna» excluye al resto de las redes
   form.addEventListener('change', function (e) {
     var t = e.target;
@@ -126,7 +92,7 @@
       }
     }
     if (t.name === 'sitio') syncUrl();
-    if (t.name === 'giro') syncEdu();
+    if (t.name === 'giro') document.getElementById('dxEduHint').hidden = t.value !== 'Institución educativa';
     clearError(t.name);
     updateProgress();
   });
@@ -207,33 +173,10 @@
     'Vender, reservar o cotizar en línea': 'Tu primer paso: un sitio con cotizaciones o reservas en línea, conectado a WhatsApp para cerrar la venta.'
   };
 
-  // Nivel recomendado para instituciones educativas
-  var EDU_LEVELS = {
-    'Impulsa Presencia': 'Tu primer paso es la presencia institucional: sitio web, correo con dominio propio y perfil de Google, para que las familias o participantes te encuentren y confíen.',
-    'Impulsa Docencia': 'Tu base institucional está en orden. El siguiente paso es una plataforma de aula virtual común y la formación de tus docentes en inteligencia artificial y competencia digital.',
-    'Impulsa Campus': 'Ya tienen presencia y docencia digital. El siguiente paso es integrar todo en un campus virtual: procesos en línea, constancias automáticas y analítica de aprendizaje.'
-  };
-  function eduLevel(d) {
-    var presencia = d.sitio === 'Sí, funciona bien' && d.correoinst === 'Sí, para todo el personal';
-    var docencia = d.aula && d.aula !== 'No usamos' && d.formacion === 'Sí, en el último año';
-    if (!presencia) return 'Impulsa Presencia';
-    if (!docencia) return 'Impulsa Docencia';
-    return 'Impulsa Campus';
-  }
-
   // ---------- Resumen en texto plano (Anexo) ----------
   function list(a) { return a.length ? a.join(', ') : 'Sin respuesta'; }
   function val(s) { return s || 'Sin respuesta'; }
   function summary(d, s) {
-    var edu = d.edu ? [
-      'MI INSTITUCIÓN — nivel recomendado: ' + eduLevel(d),
-      'Niveles o programas: ' + list(d.niveles),
-      'Docentes o instructores: ' + val(d.docentes),
-      'Correo institucional: ' + val(d.correoinst),
-      'Aula virtual: ' + val(d.aula),
-      'Formación docente en IA y herramientas digitales: ' + val(d.formacion),
-      'Inscripciones, avisos y constancias: ' + val(d.procesos)
-    ] : [];
     return [
       'DIAGNÓSTICO — IMPULSA DIGITAL',
       '--------------------------------',
@@ -242,8 +185,7 @@
       'Tipo de proyecto: ' + val(d.giro),
       'Ciudad: ' + val(d.ciudad),
       'WhatsApp: ' + val(d.whatsapp),
-      'Correo: ' + val(d.correo)
-    ].concat(edu, [
+      'Correo: ' + val(d.correo),
       'QUE TE ENCUENTREN — ' + s[0] + '%',
       'Sitio web: ' + val(d.sitio) + (d.url ? ' (' + d.url + ')' : ''),
       'Perfil de Google: ' + val(d.google),
@@ -264,12 +206,12 @@
       'Presupuesto mensual: ' + val(d.presupuesto),
       'Competencia: ' + val(d.competidores),
       'Comentarios: ' + val(d.mensaje)
-    ]).join('\n');
+    ].join('\n');
   }
 
   function buildPayload(d, s, text) {
     var p = {
-      _subject: 'Nuevo diagnóstico Impulsa Digital' + (d.edu ? ' (institución educativa)' : '') + ' — ' + d.negocio,
+      _subject: 'Nuevo diagnóstico Impulsa Digital — ' + d.negocio,
       _template: 'table',
       _captcha: 'false',
       name: d.nombre,
@@ -298,15 +240,6 @@
       competencia: val(d.competidores),
       message: text
     };
-    if (d.edu) {
-      p.nivel_recomendado = eduLevel(d);
-      p.niveles_educativos = list(d.niveles);
-      p.docentes = val(d.docentes);
-      p.correo_institucional = val(d.correoinst);
-      p.aula_virtual = val(d.aula);
-      p.formacion_docente = val(d.formacion);
-      p.procesos = val(d.procesos);
-    }
     // Correo de respuesta solo cuando la persona dejó un correo real; sin correo no se manda ninguno.
     if (d.correo) { p.email = d.correo; p._replyto = d.correo; }
     var honey = form.elements._honey;
@@ -331,10 +264,7 @@
 
     var min = Math.min.apply(null, s), weakest = s.indexOf(min);
     var v = '<h3>Por dónde empezar</h3><p>' + esc(START[weakest]) + '</p>';
-    if (d.edu) {
-      var lvl = eduLevel(d);
-      v += '<p><strong>Nivel recomendado: ' + esc(lvl) + '.</strong> ' + esc(EDU_LEVELS[lvl]) + '</p>';
-    } else if (ROUTES[d.objetivo]) v += '<p>' + esc(ROUTES[d.objetivo]) + '</p>';
+    if (ROUTES[d.objetivo]) v += '<p>' + esc(ROUTES[d.objetivo]) + '</p>';
     v += '<p>Este es un pre-diagnóstico automático. En un máximo de cinco días hábiles te enviamos el diagnóstico completo.</p>';
     document.getElementById('dxVerdict').innerHTML = v;
 
@@ -442,10 +372,6 @@
     var first = form.elements.nombre; if (first) first.focus({ preventScroll: true });
   });
 
-  // ?tipo=institucion preselecciona «Institución educativa» (enlaces desde educacion.html)
-  if (/[?&]tipo=institucion\b/.test(window.location.search)) form.elements.giro.value = EDU_GIRO;
-
   syncUrl();
-  syncEdu();
   updateProgress();
 })();
