@@ -69,6 +69,9 @@
 
 /* Errores */
 .dx-err{color:var(--dx-bad);font-size:14px;font-weight:600;margin:0;}
+.dx-hint{font-size:14px;margin:6px 0 0;padding:10px 12px;border-radius:10px;background:#EEF2FF;line-height:1.45;}
+.dx-hint[hidden]{display:none;}
+.dx-hint a{font-weight:600;}
 .dx-err:empty{display:none;}
 .dx .is-invalid input,.dx .is-invalid select{border-color:var(--dx-bad);}
 .dx .is-invalid .dx-chip span,.dx .is-invalid .dx-card span{border-color:var(--dx-bad);}
