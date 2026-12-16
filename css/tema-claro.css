@@ -1,0 +1,9 @@
+/* Impulsa Digital · Alineación con la portada clara
+   Misma tipografía y acentos que la portada 3D en fondo claro.
+   Se carga después de site.css y educacion.css. */
+:root{
+  --display:'Sora',system-ui,sans-serif;
+  --body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --accent:#EA580C;
+  --accent-dark:#C2410C;
+}
