@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://impulsadigital.com.mx/">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#091D3D">
+<meta name="theme-color" content="#F5F4FA">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:url" content="https://impulsadigital.com.mx/">
@@ -24,20 +24,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy:#091d3d; --navy-2:#06142c; --ink:#eef4ff; --muted:#a9bddd;
-    --blue:#1e9bff; --turq:#17d6c2; --orange:#ff7a1a;
-    --panel:rgba(8,26,54,.72); --line:rgba(140,180,240,.22);
+    --ink:#17153b; --muted:#55536f;
+    --blue:#0b84e6; --turq:#0e9384; --orange:#ea580c;
+    --panel:rgba(255,255,255,.84); --line:rgba(67,56,202,.18);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    margin:0; background:radial-gradient(120% 90% at 50% 0%, #0d2a57 0%, var(--navy) 45%, var(--navy-2) 100%);
+    margin:0; background:radial-gradient(120% 90% at 50% 0%, #ffffff 0%, #f5f4fa 45%, #ecebfb 100%);
     color:var(--ink); font-family:"Manrope",system-ui,sans-serif; overflow-x:hidden;
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
   }
   #scene{position:fixed; inset:0; width:100%; height:100%; display:block; z-index:0}
   .vignette{position:fixed; inset:0; z-index:1; pointer-events:none;
-    background:radial-gradient(90% 75% at 50% 45%, transparent 55%, rgba(3,10,24,.55) 100%)}
+    background:radial-gradient(90% 75% at 50% 45%, transparent 55%, rgba(67,56,202,.12) 100%)}
   main{position:relative; z-index:2}
 
   /* ---------- barra superior ---------- */
@@ -45,7 +45,7 @@
     position:fixed; top:0; left:0; right:0; z-index:10;
     display:flex; align-items:center; justify-content:space-between; gap:1rem;
     padding:.7rem clamp(1rem,4vw,2.5rem);
-    background:linear-gradient(180deg, rgba(5,17,38,.82), rgba(5,17,38,0));
+    background:linear-gradient(180deg, rgba(245,244,250,.92), rgba(245,244,250,0));
   }
   header img{height:34px; width:auto; display:block}
   .btn{
@@ -55,11 +55,13 @@
     text-decoration:none; cursor:pointer; transition:transform .2s, box-shadow .2s, background .2s;
   }
   .btn:active{transform:scale(.97)}
-  .btn-primary{background:linear-gradient(92deg,var(--orange),#ff9a3d); color:#1c0e02;
-    box-shadow:0 8px 28px rgba(255,122,26,.35)}
-  .btn-primary:hover{box-shadow:0 10px 34px rgba(255,122,26,.55)}
-  .btn-ghost{background:rgba(10,32,66,.55); color:var(--ink); border-color:var(--line); backdrop-filter:blur(8px)}
-  .btn-ghost:hover{border-color:rgba(160,200,255,.5)}
+  .btn-primary{background:linear-gradient(92deg,var(--orange),#f97316); color:#fff;
+    box-shadow:0 8px 28px rgba(234,88,12,.30)}
+  .btn-primary:hover{box-shadow:0 10px 34px rgba(234,88,12,.45)}
+  .btn-ghost{background:rgba(255,255,255,.72); color:var(--ink); border-color:rgba(67,56,202,.30); backdrop-filter:blur(8px)}
+  .btn-ghost:hover{border-color:rgba(67,56,202,.55)}
+  .btn-turq{background:#17d6c2; color:#04263b; box-shadow:0 8px 26px -8px rgba(14,147,132,.55)}
+  .btn-turq:hover{background:#3fe6d4}
   header .btn{min-height:40px; padding:.5rem 1.05rem; font-size:.85rem}
 
   /* ---------- riel de progreso ---------- */
@@ -77,26 +79,26 @@
   nav.rail a span{opacity:0; transform:translateX(6px); transition:opacity .3s, transform .3s}
   nav.rail a:hover span, nav.rail a.active span{opacity:1; transform:none}
   nav.rail a.active{color:var(--ink)}
-  nav.rail a.active .dot{background:var(--c,#fff); border-color:var(--c,#fff);
-    box-shadow:0 0 14px var(--c,#fff); transform:scale(1.25)}
+  nav.rail a.active .dot{background:var(--c,#4338ca); border-color:var(--c,#4338ca);
+    box-shadow:0 0 12px var(--c,#4338ca); transform:scale(1.25)}
 
   /* ---------- secciones ---------- */
   section{min-height:100svh; display:flex; align-items:center;
     padding:6.5rem clamp(1.1rem,6vw,5rem) 4rem; position:relative}
   .hero{flex-direction:column; justify-content:center; text-align:center; gap:0}
   .hero::before{content:""; position:absolute; inset:12% 0 4%; pointer-events:none;
-    background:radial-gradient(58% 52% at 50% 52%, rgba(5,17,38,.78), rgba(5,17,38,.35) 55%, transparent 78%)}
+    background:radial-gradient(58% 52% at 50% 52%, rgba(245,244,250,.88), rgba(245,244,250,.45) 55%, transparent 78%)}
   .hero>*{position:relative}
-  .hero .logo{width:min(430px,78vw); height:auto; filter:drop-shadow(0 14px 44px rgba(0,0,0,.5))}
+  .hero .logo{width:min(430px,78vw); height:auto; filter:drop-shadow(0 14px 34px rgba(23,21,59,.20))}
   .hero h1{
     font-family:"Sora",sans-serif; font-weight:800; line-height:1.12;
     font-size:clamp(1.7rem,5.2vw,3.4rem); max-width:21ch; margin:2.2rem auto 0; text-wrap:balance;
   }
   .hero h1 em{font-style:normal; color:var(--turq)}
   .hero h1 .hl{color:var(--orange)}
-  .hero p{color:#c3d4f2; font-size:clamp(1rem,2.4vw,1.18rem); line-height:1.65;
+  .hero p{color:#3e3c5e; font-size:clamp(1rem,2.4vw,1.18rem); line-height:1.65;
     max-width:56ch; margin:1.2rem auto 0}
-  .hero h1,.hero p{text-shadow:0 2px 26px rgba(3,10,24,.9), 0 1px 6px rgba(3,10,24,.9)}
+  .hero h1,.hero p{text-shadow:0 1px 18px rgba(245,244,250,.9)}
   .hero .cta{display:flex; gap:.8rem; flex-wrap:wrap; justify-content:center; margin-top:2rem}
   .scroll-hint{margin-top:3.2rem; color:var(--muted); font-size:.78rem; letter-spacing:.22em;
     text-transform:uppercase; font-family:"Sora",sans-serif; font-weight:600}
@@ -107,7 +109,7 @@
   .panel{
     max-width:520px; background:var(--panel); border:1px solid var(--line); border-radius:22px;
     padding:clamp(1.5rem,4vw,2.4rem); backdrop-filter:blur(14px);
-    box-shadow:0 30px 70px rgba(2,8,20,.55);
+    box-shadow:0 30px 70px rgba(23,21,59,.16);
   }
   section.right{justify-content:flex-end}
   .level-tag{display:flex; align-items:center; gap:.7rem; font-family:"Sora",sans-serif;
@@ -122,7 +124,7 @@
   .includes{list-style:none; margin:1.4rem 0 0; padding:0; display:grid; gap:.65rem}
   .includes li{display:flex; gap:.65rem; align-items:flex-start; line-height:1.45; font-size:.98rem}
   .includes li::before{content:""; flex:none; width:9px; height:9px; border-radius:50%;
-    background:var(--c); margin-top:.42rem; box-shadow:0 0 10px var(--c)}
+    background:var(--c); margin-top:.42rem; box-shadow:0 0 8px var(--c)}
   .outcome{margin-top:1.5rem; padding-top:1.2rem; border-top:1px solid var(--line);
     font-family:"Sora",sans-serif; font-weight:600; font-size:1.02rem; line-height:1.5}
   .outcome b{color:var(--c)}
@@ -135,16 +137,16 @@
   .wide .head p{color:var(--muted); line-height:1.7; margin:1rem auto 0; max-width:58ch}
   .videos{display:grid; grid-template-columns:1fr 1fr; gap:1.4rem; max-width:1080px; margin:0 auto; width:100%}
   .vcard{background:var(--panel); border:1px solid var(--line); border-radius:20px; overflow:hidden;
-    backdrop-filter:blur(14px); box-shadow:0 30px 70px rgba(2,8,20,.5)}
-  .vwrap{position:relative; aspect-ratio:16/9; background:#04101f}
+    backdrop-filter:blur(14px); box-shadow:0 30px 70px rgba(23,21,59,.15)}
+  .vwrap{position:relative; aspect-ratio:16/9; background:#e7e5f5}
   .vwrap video{width:100%; height:100%; object-fit:cover; display:block}
   .play{
     position:absolute; inset:0; margin:auto; width:72px; height:72px; border-radius:50%;
-    border:1px solid rgba(255,255,255,.45); background:rgba(6,20,44,.55); backdrop-filter:blur(6px);
+    border:1px solid rgba(23,21,59,.16); background:rgba(255,255,255,.78); backdrop-filter:blur(6px);
     cursor:pointer; display:grid; place-items:center; transition:transform .2s, background .2s;
   }
-  .play:hover{transform:scale(1.07); background:rgba(10,36,76,.7)}
-  .play svg{width:26px; height:26px; fill:#fff; margin-left:4px}
+  .play:hover{transform:scale(1.07); background:#ffffff}
+  .play svg{width:26px; height:26px; fill:#17153b; margin-left:4px}
   .vcard.playing .play{display:none}
   .vmeta{padding:1.15rem 1.3rem 1.35rem}
   .vmeta h3{font-family:"Sora",sans-serif; margin:0; font-size:1.08rem}
@@ -161,7 +163,7 @@
   .closing p{color:var(--muted); line-height:1.7; max-width:56ch; margin:1.1rem auto 0}
   .steps{display:flex; flex-wrap:wrap; justify-content:center; gap:.55rem; margin:1.8rem 0 0; padding:0; list-style:none}
   .steps li{font-family:"Sora",sans-serif; font-size:.82rem; font-weight:600; padding:.5rem .95rem;
-    border:1px solid var(--line); border-radius:999px; background:rgba(12,36,74,.5)}
+    border:1px solid var(--line); border-radius:999px; background:rgba(255,255,255,.78)}
   .steps li b{color:var(--turq); margin-right:.35rem}
   .closing .cta{display:flex; gap:.8rem; flex-wrap:wrap; justify-content:center; margin-top:2.1rem}
   footer{position:relative; z-index:2; text-align:center; padding:2.2rem 1rem 3rem;
@@ -198,7 +200,13 @@
     .scroll-hint::after{animation:none}
   }
   .header-actions{display:flex; align-items:center; gap:.6rem}
-  @media (max-width:560px){ .header-actions .btn{padding:.55rem .85rem; font-size:.85rem} header img{height:28px} }
+  @media (max-width:560px){
+    header{gap:.5rem; padding:.6rem .8rem}
+    header img{height:24px}
+    .header-actions{gap:.4rem}
+    .header-actions .btn{padding:.45rem .7rem; font-size:.78rem; white-space:nowrap}
+    .header-actions .solo-escritorio{display:none}
+  }
 </style>
 </head>
 <body>
@@ -208,17 +216,17 @@
 <header>
   <img src="img/logo-impulsa-completo.webp" alt="Impulsa Digital">
   <nav class="header-actions" aria-label="Principal">
-    <a class="btn btn-ghost" href="educacion.html">Instituciones</a>
-    <a class="btn btn-primary" href="#diagnostico">Diagnóstico gratuito</a>
+    <a class="btn btn-turq" href="educacion.html">Instituciones</a>
+    <a class="btn btn-primary" href="#diagnostico">Diagnóstico<span class="solo-escritorio">&nbsp;gratuito</span></a>
   </nav>
 </header>
 
 <nav class="rail" aria-label="Recorrido">
-  <a href="#inicio" style="--c:#ffffff"><span>Inicio</span><i class="dot"></i></a>
+  <a href="#inicio" style="--c:#4338ca"><span>Inicio</span><i class="dot"></i></a>
   <a href="#presencia" style="--c:var(--blue)"><span>Presencia</span><i class="dot"></i></a>
   <a href="#docencia" style="--c:var(--turq)"><span>Docencia</span><i class="dot"></i></a>
   <a href="#campus" style="--c:var(--orange)"><span>Campus</span><i class="dot"></i></a>
-  <a href="#experiencia" style="--c:#c9a7ff"><span>Experiencia</span><i class="dot"></i></a>
+  <a href="#experiencia" style="--c:#7c3aed"><span>Experiencia</span><i class="dot"></i></a>
   <a href="#diagnostico" style="--c:var(--orange)"><span>Diagnóstico</span><i class="dot"></i></a>
 </nav>
 
@@ -334,7 +342,7 @@
       <div class="cta">
         <a class="btn btn-primary" href="https://wa.me/524431601868?text=Hola%2C%20quiero%20el%20diagn%C3%B3stico%20gratuito%20de%20madurez%20digital%20para%20mi%20instituci%C3%B3n." target="_blank" rel="noopener">Pedir mi diagnóstico</a>
         <a class="btn btn-ghost" href="mailto:contacto@impulsadigital.com.mx?subject=Diagn%C3%B3stico%20gratuito%20de%20madurez%20digital">Escribir por correo</a>
-        <a class="btn btn-ghost" href="educacion.html">Ver la sección de instituciones</a>
+        <a class="btn btn-turq" href="educacion.html">Ver la sección de instituciones</a>
       </div>
     </article>
   </section>
