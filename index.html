@@ -131,7 +131,10 @@
 
   /* ---------- experiencia / videos ---------- */
   .wide{flex-direction:column; justify-content:center; align-items:stretch}
-  .wide .head{max-width:760px; margin:0 auto 2.2rem; text-align:center}
+  .wide .head{max-width:760px; margin:0 auto 2.2rem; text-align:center; position:relative;
+    background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:22px;
+    padding:clamp(1.4rem,4vw,2.2rem); backdrop-filter:blur(14px);
+    box-shadow:0 30px 70px rgba(23,21,59,.14)}
   .wide h2{font-family:"Sora",sans-serif; font-weight:800; font-size:clamp(1.9rem,5vw,3rem);
     margin:0; line-height:1.12; text-wrap:balance}
   .wide .head p{color:var(--muted); line-height:1.7; margin:1rem auto 0; max-width:58ch}
@@ -217,7 +220,7 @@
   <img src="img/logo-impulsa-completo.webp" alt="Impulsa Digital">
   <nav class="header-actions" aria-label="Principal">
     <a class="btn btn-turq" href="educacion.html">Instituciones</a>
-    <a class="btn btn-primary" href="#diagnostico">Diagnóstico<span class="solo-escritorio">&nbsp;gratuito</span></a>
+    <a class="btn btn-primary" href="#diagnostico">Diagnóstico<span class="solo-escritorio"> gratuito</span></a>
   </nav>
 </header>
 
